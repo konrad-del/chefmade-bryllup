@@ -823,3 +823,11 @@ html.shot .story-card {
 
 /* Language switch (built sites): two links, current one marked */
 .lang-switch a[aria-current="page"] { color: #fff; font-weight: 700; }
+
+/* Aalborg (Dec 9): a region with three chef cards fits three across on desktop */
+@media (min-width: 1000px) {
+  .region-track:has(> .region-chef-card:nth-child(3)) .region-chef-card {
+    flex: 0 1 calc(33.333% - 14px);
+    max-width: calc(33.333% - 14px);
+  }
+}
