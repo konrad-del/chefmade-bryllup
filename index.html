@@ -150,9 +150,9 @@
 <h1 id="hero-title">Catering til bryllup</h1>
 <p class="lede">Sammen med jer og jeres wedding planner skaber vores team og en håndplukket kok en skræddersyet menu, en gnidningsfri tidsplan og en værtsoplevelse ud over det sædvanlige.</p>
 <div class="hero-cta">
-<a class="btn btn-green" href="https://calendar.app.google/d9tpBwHNuPxtKbaC8" rel="noopener noreferrer" target="_blank">Tal med vores bryllupseksperter</a>
+<a class="btn btn-green dk-cta-request" href="https://chefmade.dk/dinings/create/1">Anmod om vores bryllupsmiddag</a>
 <a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Gratis bryllupswebinar</a>
-<a class="hero-how" href="#how-it-works">Sådan foregår det</a>
+<a class="hero-how" href="https://calendar.app.google/d9tpBwHNuPxtKbaC8" rel="noopener noreferrer" target="_blank">Book jeres bryllupskonsultation</a>
 </div>
 <a class="hero-tp" href="https://www.trustpilot.com/review/www.chefmade.dk" rel="noopener noreferrer" target="_blank">
 <span aria-hidden="true" class="tp-stars"><span></span><span></span><span></span><span></span><span></span></span>
@@ -605,10 +605,10 @@
 </div>
 </section>
 <div class="cta-mid" id="cta-included">
-<h2>Tal med vores bryllupseksperter</h2>
+<h2>Planlæg jeres bryllupsmiddag</h2>
 <p class="cta-band-note">En gratis og uforpligtende samtale, hvor vi planlægger menu, tidsplan og team.</p>
 <div class="cta-pair">
-<a class="btn btn-green" href="https://calendar.app.google/d9tpBwHNuPxtKbaC8" rel="noopener noreferrer" target="_blank">Tal med vores bryllupseksperter</a>
+<a class="btn btn-green dk-cta-request" href="https://chefmade.dk/dinings/create/1">Anmod om vores bryllupsmiddag</a>
 <a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Gratis bryllupswebinar</a>
 </div>
 <p class="cta-trust">1.000+ bryllupper · 5,00 (Trustpilot)</p>
@@ -755,10 +755,10 @@
 </section>
 
 <div class="cta-mid" data-market="dk" id="cta-casestudy">
-<h2>Tal med vores bryllupseksperter</h2>
+<h2>Planlæg jeres bryllupsmiddag</h2>
 <p class="cta-band-note">Efter 1.000+ bryllupper ved vi, hvordan menu, tidsplan og team skal planlægges omkring jer.</p>
 <div class="cta-pair">
-<a class="btn btn-green" href="https://calendar.app.google/d9tpBwHNuPxtKbaC8" rel="noopener noreferrer" target="_blank">Tal med vores bryllupseksperter</a>
+<a class="btn btn-green dk-cta-request" href="https://chefmade.dk/dinings/create/1">Anmod om vores bryllupsmiddag</a>
 <a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Gratis bryllupswebinar</a>
 </div>
 <p class="cta-trust">1.000+ bryllupper · 5,00 (Trustpilot)</p>
@@ -831,10 +831,10 @@
 </div>
 </section>
 <section class="cta-final" id="kontakt">
-<h2>Tal med vores bryllupseksperter</h2>
+<h2>Planlæg jeres bryllupsmiddag</h2>
 <p class="lede">Efter 1.000+ bryllupper planlægger vores team og en håndplukket kok menuen, tidsplanen og serveringen sammen med jer.</p>
 <div class="cta-pair">
-<a class="btn btn-green" href="https://calendar.app.google/d9tpBwHNuPxtKbaC8" rel="noopener noreferrer" target="_blank">Tal med vores bryllupseksperter</a>
+<a class="btn btn-green dk-cta-request" href="https://chefmade.dk/dinings/create/1">Anmod om vores bryllupsmiddag</a>
 <a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Gratis bryllupswebinar</a>
 </div>
 <p class="cta-trust">1.000+ bryllupper · 5,00 (Trustpilot)</p>
@@ -946,5 +946,49 @@
     })();
   </script>
 <script src="/js/app.js"></script>
+<script>
+  /* DK only (Dec 10): the region fallback buttons that app.js renders
+     ("Talk to our wedding experts") become "Request my wedding dinner" ->
+     /dinings/create/1. Every DK .dk-cta-request link gets gclid, gbraid,
+     wbraid and utm_* appended: the current URL wins per key, otherwise the
+     value app.js stored in localStorage "chefmade_wedding_tracking". */
+  (function () {
+    var CREATE = "https://chefmade.dk/dinings/create/1";
+    var KEYS = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+    var LABELS = { en: "Request my wedding dinner", da: "Anmod om vores bryllupsmiddag" };
+    var LANG = (document.documentElement.getAttribute("lang") || "da").slice(0, 2) === "en" ? "en" : "da";
+    function tracking() {
+      var stored = {};
+      try { stored = JSON.parse(localStorage.getItem("chefmade_wedding_tracking") || "{}") || {}; } catch (e) {}
+      var p; try { p = new URLSearchParams(window.location.search); } catch (e) { p = { get: function () { return null; } }; }
+      var out = {};
+      KEYS.forEach(function (k) { var v = p.get(k) || stored[k]; if (v) out[k] = v; });
+      return out;
+    }
+    function withTracking(href) {
+      var t = tracking();
+      try {
+        var u = new URL(href, CREATE);
+        KEYS.forEach(function (k) { if (t[k]) u.searchParams.set(k, t[k]); });
+        return u.toString();
+      } catch (e) { return href; }
+    }
+    function apply() {
+      Array.prototype.forEach.call(document.querySelectorAll(".region-fallback a.btn-green"), function (a) {
+        if (a.classList.contains("dk-cta-request")) return;
+        a.classList.add("dk-cta-request");
+        a.setAttribute("href", CREATE);
+        a.removeAttribute("target");
+        a.removeAttribute("rel");
+        a.textContent = LABELS[LANG];
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("a.dk-cta-request"), function (a) {
+        a.setAttribute("href", withTracking(CREATE));
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);
+    else apply();
+  })();
+  </script>
 </body>
 </html>
