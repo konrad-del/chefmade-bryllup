@@ -52,7 +52,7 @@
       reviews: true,
       pricing: false,
       casestudy: true,
-      faq: false,
+      faq: true,
       addons: false,
       addonrows: true,
       regionchefs: true,
@@ -131,6 +131,94 @@
     html[data-market-mode="dk"] [data-market="de"],
     html[data-market-mode="de"] [data-market="dk"] { display: none !important; }
   </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvad koster catering til et bryllup pr. person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ved et bryllup med 40 gæster er vores vejledende priseksempler 800 kr. pr. person for buffet eller social dining, 985 kr. for en serveret menu med 3–4 retter og 1.295 kr. for en eksklusiv menu med 5 eller flere retter. Den endelige pris afhænger af antal gæster, menu, sted og servering."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvad er inkluderet i prisen for bryllupscatering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vores vejledende bryllupsoplevelser inkluderer jeres private kok, de bedste råvarer, professionel servering, tallerkener og bestik, transport, personlig planlægning, en velkomstaperitif, forsikring, opstilling og oprydning. Jeres personlige tilbud beskriver de konkrete ydelser og den samlede pris."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sørger I for tjenere og serveringspersonale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Vi planlægger med ca. én tjener pr. 10 gæster. Det præcise antal tilpasses jeres serveringsform, sted og tidsplan og bekræftes i tilbuddet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Skal der være et køkken på bryllupsstedet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fortæl os om stedet og køkkenfaciliteterne, når I sender jeres forespørgsel. Vi vurderer, hvad kokken og teamet har brug for, koordinerer med stedet og afklarer eventuelle behov for ekstra udstyr i tilbuddet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Er drikkevarer inkluderet i bryllupscatering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En velkomstaperitif er inkluderet i de vejledende bryllupsoplevelser. Fortæl os jeres ønsker til vin, øvrige drikkevarer eller barservice, så vi kan aftale mulighederne og eventuelle ekstra omkostninger."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan vi tilpasse menuen og tage hensyn til allergier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Menuen skabes sammen med jeres kok ud fra jeres ønsker og sæsonen. Fortæl os under planlægningen om allergier, intolerancer samt vegetariske eller veganske gæster, så kokken kan drøfte passende løsninger med jer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan vi smage menuen, før vi beslutter os?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, vi arrangerer en smagsprøve som en del af planlægningen. Teamet aftaler detaljerne med jer, inden I træffer den endelige beslutning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvor i Danmark tilbyder I catering til bryllupper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vi samarbejder med håndplukkede kokke i hele Danmark, herunder København og Sjælland, Aarhus og Østjylland, Aalborg og Nordjylland samt Odense og Fyn. Fortæl os bryllupsstedet eller postnummeret, så vi kan undersøge tilgængeligheden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvor tidligt skal vi booke en bryllupskok?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vi anbefaler, at I sender en forespørgsel, så snart I kender datoen og det omtrentlige antal gæster, især til populære weekender og sommerbryllupper. Tilgængeligheden varierer efter kok, område og dato, men I kan også spørge til bryllupper med kortere varsel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvordan får vi et tilbud på catering til vores bryllup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send os dato, sted, forventet antal gæster og ønsket serveringsform, eller book en gratis samtale. Vores team drøfter menu, kok, servering og det praktiske med jer og udarbejder et personligt tilbud."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="variant-c">
 <header class="site-header">
@@ -738,26 +826,50 @@
 </div>
 </div>
 </section>
-<section class="section faq" data-feature="faq" hidden="" id="faq">
+<section class="section faq" data-feature="faq" id="faq" aria-labelledby="wedding-faq-title">
 <div class="section-inner">
-<h2>Ofte stillede spørgsmål</h2>
+<h2 id="wedding-faq-title">Ofte stillede spørgsmål om bryllupscatering</h2>
 <div class="faq-list">
-<div class="faq-item">
-<button type="button">Køkken på stedet?</button>
-<div class="faq-a"><span class="ph">[Svar]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">Serveringspersonale?</button>
-<div class="faq-a"><span class="ph">[Svar]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">Drikkevarer?</button>
-<div class="faq-a"><span class="ph">[Svar]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">Hvor tidligt skal vi booke?</button>
-<div class="faq-a"><span class="ph">[Svar]</span></div>
-</div>
+<details class="faq-item">
+<summary>Hvad koster catering til et bryllup pr. person?</summary>
+<div class="faq-a"><p>Ved et bryllup med 40 gæster er vores vejledende priseksempler 800 kr. pr. person for buffet eller social dining, 985 kr. for en serveret menu med 3–4 retter og 1.295 kr. for en eksklusiv menu med 5 eller flere retter. Den endelige pris afhænger af antal gæster, menu, sted og servering.</p></div>
+</details>
+<details class="faq-item">
+<summary>Hvad er inkluderet i prisen for bryllupscatering?</summary>
+<div class="faq-a"><p>Vores vejledende bryllupsoplevelser inkluderer jeres private kok, de bedste råvarer, professionel servering, tallerkener og bestik, transport, personlig planlægning, en velkomstaperitif, forsikring, opstilling og oprydning. Jeres personlige tilbud beskriver de konkrete ydelser og den samlede pris.</p></div>
+</details>
+<details class="faq-item">
+<summary>Sørger I for tjenere og serveringspersonale?</summary>
+<div class="faq-a"><p>Ja. Vi planlægger med ca. én tjener pr. 10 gæster. Det præcise antal tilpasses jeres serveringsform, sted og tidsplan og bekræftes i tilbuddet.</p></div>
+</details>
+<details class="faq-item">
+<summary>Skal der være et køkken på bryllupsstedet?</summary>
+<div class="faq-a"><p>Fortæl os om stedet og køkkenfaciliteterne, når I sender jeres forespørgsel. Vi vurderer, hvad kokken og teamet har brug for, koordinerer med stedet og afklarer eventuelle behov for ekstra udstyr i tilbuddet.</p></div>
+</details>
+<details class="faq-item">
+<summary>Er drikkevarer inkluderet i bryllupscatering?</summary>
+<div class="faq-a"><p>En velkomstaperitif er inkluderet i de vejledende bryllupsoplevelser. Fortæl os jeres ønsker til vin, øvrige drikkevarer eller barservice, så vi kan aftale mulighederne og eventuelle ekstra omkostninger.</p></div>
+</details>
+<details class="faq-item">
+<summary>Kan vi tilpasse menuen og tage hensyn til allergier?</summary>
+<div class="faq-a"><p>Ja. Menuen skabes sammen med jeres kok ud fra jeres ønsker og sæsonen. Fortæl os under planlægningen om allergier, intolerancer samt vegetariske eller veganske gæster, så kokken kan drøfte passende løsninger med jer.</p></div>
+</details>
+<details class="faq-item">
+<summary>Kan vi smage menuen, før vi beslutter os?</summary>
+<div class="faq-a"><p>Ja, vi arrangerer en smagsprøve som en del af planlægningen. Teamet aftaler detaljerne med jer, inden I træffer den endelige beslutning.</p></div>
+</details>
+<details class="faq-item">
+<summary>Hvor i Danmark tilbyder I catering til bryllupper?</summary>
+<div class="faq-a"><p>Vi samarbejder med håndplukkede kokke i hele Danmark, herunder København og Sjælland, Aarhus og Østjylland, Aalborg og Nordjylland samt Odense og Fyn. Fortæl os bryllupsstedet eller postnummeret, så vi kan undersøge tilgængeligheden.</p></div>
+</details>
+<details class="faq-item">
+<summary>Hvor tidligt skal vi booke en bryllupskok?</summary>
+<div class="faq-a"><p>Vi anbefaler, at I sender en forespørgsel, så snart I kender datoen og det omtrentlige antal gæster, især til populære weekender og sommerbryllupper. Tilgængeligheden varierer efter kok, område og dato, men I kan også spørge til bryllupper med kortere varsel.</p></div>
+</details>
+<details class="faq-item">
+<summary>Hvordan får vi et tilbud på catering til vores bryllup?</summary>
+<div class="faq-a"><p>Send os dato, sted, forventet antal gæster og ønsket serveringsform, eller book en gratis samtale. Vores team drøfter menu, kok, servering og det praktiske med jer og udarbejder et personligt tilbud.</p></div>
+</details>
 </div>
 </div>
 </section>
